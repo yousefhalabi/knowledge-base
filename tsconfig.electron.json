@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
+    "module": "CommonJS",
+    "moduleResolution": "node",
     "esModuleInterop": true,
     "strict": true,
     "outDir": "./dist-electron",
-    "rootDir": "./src/electron",
+    "rootDir": "./src",
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["src/electron/**/*.ts"]
+  "include": ["src/electron/main.ts", "src/lib/db/**/*.ts", "src/lib/types/**/*.ts"]
 }

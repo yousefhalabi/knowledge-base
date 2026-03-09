@@ -1,9 +1,7 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow } from "electron";
 import path from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { getDatabase, closeDatabase } from "../lib/db/index";
+import { registerIpcHandlers } from "../lib/db/ipc-handlers";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -35,6 +33,10 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  // Initialize database and register IPC handlers
+  const db = getDatabase();
+  registerIpcHandlers(db);
+
   createWindow();
 
   app.on("activate", () => {
@@ -48,4 +50,8 @@ app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {
     app.quit();
   }
+});
+
+app.on("before-quit", () => {
+  closeDatabase();
 });
