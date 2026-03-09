@@ -16,7 +16,7 @@ An internal knowledge base for a UX agency (30–50 people) to serve as a single
 - **Frontend/App:** Next.js with Electron (desktop app)
 - **Database:** SQLite (local development, migrateable to cloud DB later)
 - **Deployment:** Local development initially, cloud deployment later
-- **Styling:** TBD (Tailwind CSS recommended)
+- **Styling:** Tailwind CSS + shadcn/ui (Radix-based, fully customizable components)
 
 ## Users
 
