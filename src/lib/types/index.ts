@@ -103,6 +103,63 @@ export interface EntityTag {
 }
 
 // ============================================
+// Canvas
+// ============================================
+
+export type CanvasNodeEntityType = "project" | "team_member" | "client" | "process" | "activity" | "resource" | "meeting_note" | "note";
+export type CanvasEdgeType = "relationship" | "manual";
+
+export interface Canvas {
+  id: number;
+  name: string;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CanvasNode {
+  id: number;
+  canvas_id: number;
+  entity_type: CanvasNodeEntityType;
+  entity_id: number | null;
+  position_x: number;
+  position_y: number;
+  width: number;
+  height: number;
+  node_data: string | null;
+  created_at: string;
+}
+
+export interface CanvasEdge {
+  id: number;
+  canvas_id: number;
+  source_node_id: number;
+  target_node_id: number;
+  edge_type: CanvasEdgeType;
+  label: string | null;
+  style: string | null;
+  created_at: string;
+}
+
+export interface CanvasFrame {
+  id: number;
+  canvas_id: number;
+  label: string | null;
+  position_x: number;
+  position_y: number;
+  width: number;
+  height: number;
+  color: string | null;
+  created_at: string;
+}
+
+export interface CanvasWithContents extends Canvas {
+  nodes: CanvasNode[];
+  edges: CanvasEdge[];
+  frames: CanvasFrame[];
+}
+
+// ============================================
 // API Response Types
 // ============================================
 

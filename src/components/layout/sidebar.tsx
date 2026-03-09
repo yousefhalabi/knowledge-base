@@ -11,6 +11,7 @@ import {
   FileText,
   Building2,
   LayoutDashboard,
+  Map,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ const navItems = [
   { label: "Resources", href: "/resources", icon: BookOpen },
   { label: "Meetings", href: "/meetings", icon: FileText },
   { label: "Clients", href: "/clients", icon: Building2 },
+  { label: "Canvas", href: "/canvas", icon: Map },
 ];
 
 export function Sidebar() {

@@ -17,6 +17,7 @@ import * as tags from "./queries/tags";
 import * as search from "./queries/search";
 import * as internalLinks from "./queries/internal-links";
 import * as attachmentsQueries from "./queries/attachments";
+import * as canvases from "./queries/canvases";
 
 export function registerIpcHandlers(db: Database.Database): void {
   // Helper to wrap handlers with error handling
@@ -132,6 +133,37 @@ export function registerIpcHandlers(db: Database.Database): void {
     internalLinks.getOutgoingLinks(db, sourceType as string, sourceId as number));
   handle("links:search-entities", (query, limit) =>
     internalLinks.searchLinkableEntities(db, query as string, limit as number | undefined));
+
+  // ========================
+  // Canvases
+  // ========================
+  handle("canvases:list", () => canvases.listCanvases(db));
+  handle("canvases:get", (id) => canvases.getCanvas(db, id as number));
+  handle("canvases:get-with-contents", (id) => canvases.getCanvasWithContents(db, id as number));
+  handle("canvases:create", (data) => canvases.createCanvas(db, data as Parameters<typeof canvases.createCanvas>[1]));
+  handle("canvases:update", (id, data) => canvases.updateCanvas(db, id as number, data as Record<string, unknown>));
+  handle("canvases:delete", (id) => canvases.deleteCanvas(db, id as number));
+
+  // Canvas Nodes
+  handle("canvases:nodes:list", (canvasId) => canvases.listCanvasNodes(db, canvasId as number));
+  handle("canvases:nodes:create", (data) => canvases.createCanvasNode(db, data as Parameters<typeof canvases.createCanvasNode>[1]));
+  handle("canvases:nodes:update", (id, data) => canvases.updateCanvasNode(db, id as number, data as Record<string, unknown>));
+  handle("canvases:nodes:delete", (id) => canvases.deleteCanvasNode(db, id as number));
+
+  // Canvas Edges
+  handle("canvases:edges:list", (canvasId) => canvases.listCanvasEdges(db, canvasId as number));
+  handle("canvases:edges:create", (data) => canvases.createCanvasEdge(db, data as Parameters<typeof canvases.createCanvasEdge>[1]));
+  handle("canvases:edges:update", (id, data) => canvases.updateCanvasEdge(db, id as number, data as Record<string, unknown>));
+  handle("canvases:edges:delete", (id) => canvases.deleteCanvasEdge(db, id as number));
+
+  // Canvas Frames
+  handle("canvases:frames:list", (canvasId) => canvases.listCanvasFrames(db, canvasId as number));
+  handle("canvases:frames:create", (data) => canvases.createCanvasFrame(db, data as Parameters<typeof canvases.createCanvasFrame>[1]));
+  handle("canvases:frames:update", (id, data) => canvases.updateCanvasFrame(db, id as number, data as Record<string, unknown>));
+  handle("canvases:frames:delete", (id) => canvases.deleteCanvasFrame(db, id as number));
+
+  // Auto-populate relationships
+  handle("canvases:auto-populate", (canvasId) => canvases.autoPopulateRelationships(db, canvasId as number));
 
   // ========================
   // Attachments

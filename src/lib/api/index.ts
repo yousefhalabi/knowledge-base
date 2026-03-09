@@ -180,6 +180,65 @@ export const links = {
 };
 
 // ========================
+// Canvases
+// ========================
+
+export const canvases = {
+  list: () =>
+    invoke<unknown[]>("canvases:list"),
+  get: (id: number) =>
+    invoke<unknown>("canvases:get", id),
+  getWithContents: (id: number) =>
+    invoke<unknown>("canvases:get-with-contents", id),
+  create: (data: { name: string; description?: string | null }) =>
+    invoke<unknown>("canvases:create", data),
+  update: (id: number, data: Record<string, unknown>) =>
+    invoke<unknown>("canvases:update", id, data),
+  delete: (id: number) =>
+    invoke<unknown>("canvases:delete", id),
+
+  // Nodes
+  nodes: {
+    list: (canvasId: number) =>
+      invoke<unknown[]>("canvases:nodes:list", canvasId),
+    create: (data: { canvas_id: number; entity_type: string; entity_id?: number | null; position_x?: number; position_y?: number; width?: number; height?: number; node_data?: string | null }) =>
+      invoke<unknown>("canvases:nodes:create", data),
+    update: (id: number, data: Record<string, unknown>) =>
+      invoke<unknown>("canvases:nodes:update", id, data),
+    delete: (id: number) =>
+      invoke<unknown>("canvases:nodes:delete", id),
+  },
+
+  // Edges
+  edges: {
+    list: (canvasId: number) =>
+      invoke<unknown[]>("canvases:edges:list", canvasId),
+    create: (data: { canvas_id: number; source_node_id: number; target_node_id: number; edge_type?: string; label?: string | null; style?: string | null }) =>
+      invoke<unknown>("canvases:edges:create", data),
+    update: (id: number, data: Record<string, unknown>) =>
+      invoke<unknown>("canvases:edges:update", id, data),
+    delete: (id: number) =>
+      invoke<unknown>("canvases:edges:delete", id),
+  },
+
+  // Frames
+  frames: {
+    list: (canvasId: number) =>
+      invoke<unknown[]>("canvases:frames:list", canvasId),
+    create: (data: { canvas_id: number; label?: string | null; position_x?: number; position_y?: number; width?: number; height?: number; color?: string | null }) =>
+      invoke<unknown>("canvases:frames:create", data),
+    update: (id: number, data: Record<string, unknown>) =>
+      invoke<unknown>("canvases:frames:update", id, data),
+    delete: (id: number) =>
+      invoke<unknown>("canvases:frames:delete", id),
+  },
+
+  // Auto-populate relationships
+  autoPopulate: (canvasId: number) =>
+    invoke<unknown[]>("canvases:auto-populate", canvasId),
+};
+
+// ========================
 // Attachments
 // ========================
 
